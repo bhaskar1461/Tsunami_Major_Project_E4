@@ -423,11 +423,17 @@ def test_vercel_deployment_files_and_pinned_requirements():
         assert pattern in vignore, f"Missing .vercelignore pattern: {pattern}"
 
     vjson = json.loads((PROJECT_ROOT / "vercel.json").read_text(encoding="utf-8"))
-    fn_cfg = vjson["functions"]["app/server.py"]
-    assert fn_cfg["maxDuration"] == 60
-    assert len(fn_cfg["excludeFiles"]) <= 256
-    assert "docs/**" in fn_cfg["excludeFiles"]
-    assert "tests/**" in fn_cfg["excludeFiles"]
+    assert vjson["framework"] == "container"
+    assert vjson["fluid"] is True
+
+    dockerfile = (PROJECT_ROOT / "Dockerfile.vercel").read_text(encoding="utf-8")
+    assert "FROM python:3.11-slim" in dockerfile
+    assert "VERCEL=1" in dockerfile
+    assert "uvicorn" in dockerfile and "app.server:app" in dockerfile
+
+    dignore = (PROJECT_ROOT / ".dockerignore").read_text(encoding="utf-8")
+    for pattern in (".venv/", "docs/", "tests/", "artifacts/review_queue.json", "data/raw/usgs_earthquakes_*"):
+        assert pattern in dignore, f"Missing .dockerignore pattern: {pattern}"
 
 
 def test_vercel_readonly_queue_and_cwd_independent_paths(monkeypatch, tmp_path):
