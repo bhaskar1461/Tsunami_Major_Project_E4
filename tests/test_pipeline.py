@@ -425,6 +425,7 @@ def test_vercel_deployment_files_and_pinned_requirements():
     vjson = json.loads((PROJECT_ROOT / "vercel.json").read_text(encoding="utf-8"))
     fn_cfg = vjson["functions"]["app/server.py"]
     assert fn_cfg["maxDuration"] == 60
+    assert len(fn_cfg["excludeFiles"]) <= 256
     assert "docs/**" in fn_cfg["excludeFiles"]
     assert "tests/**" in fn_cfg["excludeFiles"]
 

@@ -3,7 +3,7 @@
   "functions": {
     "app/server.py": {
       "maxDuration": 60,
-      "excludeFiles": "{.venv/**,.pytest_cache/**,**/__pycache__/**,docs/**,tests/**,**/*.zip,**/*.pptx,**/*.pdf,**/*.docx,**/*.bat,**/test_pipeline.py,requirements-dev.txt,data/raw/usgs_earthquakes_*,data/raw/noaa_tsunamis_*,data/raw/usgs_mechanisms_*,data/raw/PB2002_boundaries.json,data/processed/merged_tsunami_dataset.csv}"
+      "excludeFiles": "{.venv/**,docs/**,tests/**,**/*.zip,**/*.pptx,**/*.pdf,**/*.docx,**/*.bat,data/raw/usgs_*,data/raw/noaa_*,data/raw/PB2002_boundaries.json,data/processed/*.csv}"
     }
   }
 }
