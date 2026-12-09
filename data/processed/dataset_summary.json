@@ -1,0 +1,110 @@
+{
+  "usgs_raw_features": 4654,
+  "usgs_dropped_missing": 45,
+  "usgs_valid_before_dedup": 4609,
+  "usgs_dedup_removed": 5,
+  "usgs_unique_events": 4604,
+  "noaa_total_records": 1627,
+  "noaa_validated_eq_tsunamis": 870,
+  "noaa_matched_records": 700,
+  "unique_positive_earthquakes": 696,
+  "negative_earthquakes": 3908,
+  "time_window": "1900-2024",
+  "magnitude_threshold": "Mw >= 6.5",
+  "total_merged_events": 4604,
+  "tsunami_positive_count": 694,
+  "tsunami_positive_pct": 15.07,
+  "non_tsunami_count": 3910,
+  "non_tsunami_pct": 84.93,
+  "known_mechanism_count": 640,
+  "known_mechanism_pct": 13.9,
+  "median_depth_positive_km": 24.0,
+  "median_depth_negative_km": 27.4,
+  "median_mag_positive": 7.3,
+  "median_mag_negative": 6.75,
+  "median_tpi_positive": 864.82,
+  "median_tpi_negative": 117.04,
+  "landmark_events_matched": [
+    {
+      "landmark_key": "1994_bolivia",
+      "landmark_name": "1994 Bolivia",
+      "magnitude": 8.2,
+      "depth_km": 631.3,
+      "mechanism": "thrust",
+      "tpi": 7.643357865402259,
+      "tsunami": 0
+    },
+    {
+      "landmark_key": "2004_sumatra",
+      "landmark_name": "2004 Sumatra-Andaman",
+      "magnitude": 9.1,
+      "depth_km": 30.0,
+      "mechanism": "thrust",
+      "tpi": 920182.1267962774,
+      "tsunami": 1
+    },
+    {
+      "landmark_key": "2010_haiti",
+      "landmark_name": "2010 Haiti",
+      "magnitude": 7.0,
+      "depth_km": 13.0,
+      "mechanism": "strike_slip",
+      "tpi": 166.10216998020326,
+      "tsunami": 0
+    },
+    {
+      "landmark_key": "2010_maule",
+      "landmark_name": "2010 Maule, Chile",
+      "magnitude": 8.8,
+      "depth_km": 22.9,
+      "mechanism": "thrust",
+      "tpi": 361346.3417877522,
+      "tsunami": 1
+    },
+    {
+      "landmark_key": "2011_tohoku",
+      "landmark_name": "2011 Tohoku, Japan",
+      "magnitude": 9.1,
+      "depth_km": 29.0,
+      "mechanism": "thrust",
+      "tpi": 933421.9306117978,
+      "tsunami": 1
+    },
+    {
+      "landmark_key": "2012_indian_ocean",
+      "landmark_name": "2012 Indian Ocean (Wharton Basin)",
+      "magnitude": 8.6,
+      "depth_km": 20.0,
+      "mechanism": "strike_slip",
+      "tpi": 37752.51232126714,
+      "tsunami": 0
+    },
+    {
+      "landmark_key": "2015_illapel",
+      "landmark_name": "2015 Illapel, Chile",
+      "magnitude": 8.3,
+      "depth_km": 22.44,
+      "mechanism": "thrust",
+      "tpi": 64681.12984386318,
+      "tsunami": 1
+    },
+    {
+      "landmark_key": "2015_hindu_kush",
+      "landmark_name": "2015 Hindu Kush",
+      "magnitude": 7.5,
+      "depth_km": 231.0,
+      "mechanism": "thrust",
+      "tpi": 207.40929233630794,
+      "tsunami": 0
+    },
+    {
+      "landmark_key": "2021_kermadec",
+      "landmark_name": "2021 Kermadec Islands",
+      "magnitude": 8.1,
+      "depth_km": 28.93,
+      "mechanism": "thrust",
+      "tpi": 29546.925343653515,
+      "tsunami": 1
+    }
+  ]
+}

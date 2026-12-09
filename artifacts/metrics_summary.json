@@ -1,0 +1,566 @@
+{
+  "dataset_summary": {
+    "usgs_raw_features": 4654,
+    "usgs_dropped_missing": 45,
+    "usgs_valid_before_dedup": 4609,
+    "usgs_dedup_removed": 5,
+    "usgs_unique_events": 4604,
+    "noaa_total_records": 1627,
+    "noaa_validated_eq_tsunamis": 870,
+    "noaa_matched_records": 700,
+    "unique_positive_earthquakes": 696,
+    "negative_earthquakes": 3908,
+    "time_window": "1900-2024",
+    "magnitude_threshold": "Mw >= 6.5",
+    "total_merged_events": 4604,
+    "tsunami_positive_count": 694,
+    "tsunami_positive_pct": 15.07,
+    "non_tsunami_count": 3910,
+    "non_tsunami_pct": 84.93,
+    "known_mechanism_count": 640,
+    "known_mechanism_pct": 13.9,
+    "median_depth_positive_km": 24.0,
+    "median_depth_negative_km": 27.4,
+    "median_mag_positive": 7.3,
+    "median_mag_negative": 6.75,
+    "median_tpi_positive": 864.82,
+    "median_tpi_negative": 117.04,
+    "landmark_events_matched": [
+      {
+        "landmark_key": "1994_bolivia",
+        "landmark_name": "1994 Bolivia",
+        "magnitude": 8.2,
+        "depth_km": 631.3,
+        "mechanism": "thrust",
+        "tpi": 7.643357865402259,
+        "tsunami": 0
+      },
+      {
+        "landmark_key": "2004_sumatra",
+        "landmark_name": "2004 Sumatra-Andaman",
+        "magnitude": 9.1,
+        "depth_km": 30.0,
+        "mechanism": "thrust",
+        "tpi": 920182.1267962774,
+        "tsunami": 1
+      },
+      {
+        "landmark_key": "2010_haiti",
+        "landmark_name": "2010 Haiti",
+        "magnitude": 7.0,
+        "depth_km": 13.0,
+        "mechanism": "strike_slip",
+        "tpi": 166.10216998020326,
+        "tsunami": 0
+      },
+      {
+        "landmark_key": "2010_maule",
+        "landmark_name": "2010 Maule, Chile",
+        "magnitude": 8.8,
+        "depth_km": 22.9,
+        "mechanism": "thrust",
+        "tpi": 361346.3417877522,
+        "tsunami": 1
+      },
+      {
+        "landmark_key": "2011_tohoku",
+        "landmark_name": "2011 Tohoku, Japan",
+        "magnitude": 9.1,
+        "depth_km": 29.0,
+        "mechanism": "thrust",
+        "tpi": 933421.9306117978,
+        "tsunami": 1
+      },
+      {
+        "landmark_key": "2012_indian_ocean",
+        "landmark_name": "2012 Indian Ocean (Wharton Basin)",
+        "magnitude": 8.6,
+        "depth_km": 20.0,
+        "mechanism": "strike_slip",
+        "tpi": 37752.51232126714,
+        "tsunami": 0
+      },
+      {
+        "landmark_key": "2015_illapel",
+        "landmark_name": "2015 Illapel, Chile",
+        "magnitude": 8.3,
+        "depth_km": 22.44,
+        "mechanism": "thrust",
+        "tpi": 64681.12984386318,
+        "tsunami": 1
+      },
+      {
+        "landmark_key": "2015_hindu_kush",
+        "landmark_name": "2015 Hindu Kush",
+        "magnitude": 7.5,
+        "depth_km": 231.0,
+        "mechanism": "thrust",
+        "tpi": 207.40929233630794,
+        "tsunami": 0
+      },
+      {
+        "landmark_key": "2021_kermadec",
+        "landmark_name": "2021 Kermadec Islands",
+        "magnitude": 8.1,
+        "depth_km": 28.93,
+        "mechanism": "thrust",
+        "tpi": 29546.925343653515,
+        "tsunami": 1
+      }
+    ]
+  },
+  "split_sizes": {
+    "train": 2757,
+    "train_pos": 413,
+    "val": 919,
+    "val_pos": 138,
+    "test": 919,
+    "test_pos": 138,
+    "withheld_landmarks": 9
+  },
+  "operating_threshold": 0.1,
+  "theoretical_elkan_threshold": 0.0909,
+  "curve_keys": [
+    "B1_RF_raw",
+    "B2_RF_SMOTE",
+    "B3_Pipeline_no_TPI",
+    "Proposed_RF_TPI",
+    "Proposed_SVM_TPI",
+    "Proposed_LR_TPI"
+  ],
+  "comparative_table": [
+    {
+      "model": "B1: RF raw",
+      "threshold": 0.5,
+      "accuracy": 0.8945,
+      "precision": 0.7253,
+      "recall": 0.4783,
+      "f1": 0.5764,
+      "f2": 0.5132,
+      "mcc": 0.5337,
+      "roc_auc": 0.9,
+      "pr_auc": 0.5976,
+      "expected_loss": 745.0,
+      "recall_at_fa10": 0.7319,
+      "tn": 756,
+      "fp": 25,
+      "fn": 72,
+      "tp": 66,
+      "fa_per_100": 2.72
+    },
+    {
+      "model": "B2: RF + SMOTE",
+      "threshold": 0.5,
+      "accuracy": 0.8694,
+      "precision": 0.5529,
+      "recall": 0.6812,
+      "f1": 0.6104,
+      "f2": 0.651,
+      "mcc": 0.5372,
+      "roc_auc": 0.8946,
+      "pr_auc": 0.5764,
+      "expected_loss": 516.0,
+      "recall_at_fa10": 0.7246,
+      "tn": 705,
+      "fp": 76,
+      "fn": 44,
+      "tp": 94,
+      "fa_per_100": 8.27
+    },
+    {
+      "model": "B3: Pipeline w/o TPI",
+      "threshold": 0.125,
+      "accuracy": 0.7465,
+      "precision": 0.3599,
+      "recall": 0.8841,
+      "f1": 0.5115,
+      "f2": 0.6846,
+      "mcc": 0.4488,
+      "roc_auc": 0.8927,
+      "pr_auc": 0.5867,
+      "expected_loss": 377.0,
+      "recall_at_fa10": 0.7246,
+      "tn": 564,
+      "fp": 217,
+      "fn": 16,
+      "tp": 122,
+      "fa_per_100": 23.61,
+      "calibration": "isotonic",
+      "best_params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "min_samples_split": 5,
+        "n_estimators": 100
+      }
+    },
+    {
+      "model": "B4: Threshold Rule",
+      "threshold": 0.5,
+      "accuracy": 0.7998,
+      "precision": 0.4087,
+      "recall": 0.7464,
+      "f1": 0.5282,
+      "f2": 0.6405,
+      "mcc": 0.4449,
+      "roc_auc": 0.7778,
+      "pr_auc": 0.3432,
+      "expected_loss": 499.0,
+      "recall_at_fa10": 0.0,
+      "tn": 632,
+      "fp": 149,
+      "fn": 35,
+      "tp": 103,
+      "fa_per_100": 16.21
+    },
+    {
+      "model": "Proposed (RF + TPI)",
+      "threshold": 0.1,
+      "accuracy": 0.7018,
+      "precision": 0.3229,
+      "recall": 0.8986,
+      "f1": 0.4751,
+      "f2": 0.6624,
+      "mcc": 0.4097,
+      "roc_auc": 0.887,
+      "pr_auc": 0.5688,
+      "expected_loss": 400.0,
+      "recall_at_fa10": 0.7101,
+      "tn": 521,
+      "fp": 260,
+      "fn": 14,
+      "tp": 124,
+      "fa_per_100": 28.29,
+      "calibration": "isotonic",
+      "best_params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "min_samples_split": 5,
+        "n_estimators": 300
+      }
+    },
+    {
+      "model": "Proposed (SVM + TPI)",
+      "threshold": 0.08,
+      "accuracy": 0.6246,
+      "precision": 0.2735,
+      "recall": 0.9058,
+      "f1": 0.4202,
+      "f2": 0.6194,
+      "mcc": 0.3434,
+      "roc_auc": 0.8654,
+      "pr_auc": 0.5558,
+      "expected_loss": 462.0,
+      "recall_at_fa10": 0.6304,
+      "tn": 449,
+      "fp": 332,
+      "fn": 13,
+      "tp": 125,
+      "fa_per_100": 36.13,
+      "calibration": "sigmoid",
+      "best_params": {
+        "C": 1.0,
+        "gamma": 0.01
+      }
+    },
+    {
+      "model": "Proposed (LR + TPI)",
+      "threshold": 0.085,
+      "accuracy": 0.6529,
+      "precision": 0.29,
+      "recall": 0.9058,
+      "f1": 0.4394,
+      "f2": 0.6358,
+      "mcc": 0.3679,
+      "roc_auc": 0.8705,
+      "pr_auc": 0.5652,
+      "expected_loss": 436.0,
+      "recall_at_fa10": 0.6449,
+      "tn": 475,
+      "fp": 306,
+      "fn": 13,
+      "tp": 125,
+      "fa_per_100": 33.3,
+      "calibration": "isotonic",
+      "best_params": {
+        "C": 0.1,
+        "l1_ratio": 1.0,
+        "solver": "liblinear"
+      }
+    }
+  ],
+  "proposed_rf_at_default_050": {
+    "threshold": 0.5,
+    "accuracy": 0.8814,
+    "precision": 0.6436,
+    "recall": 0.471,
+    "f1": 0.5439,
+    "f2": 0.4977,
+    "mcc": 0.4853,
+    "roc_auc": 0.887,
+    "pr_auc": 0.5688,
+    "expected_loss": 766.0,
+    "recall_at_fa10": 0.7101,
+    "tn": 745,
+    "fp": 36,
+    "fn": 73,
+    "tp": 65,
+    "fa_per_100": 3.92
+  },
+  "ablation_a1_tpi": [
+    {
+      "model": "Random Forest",
+      "recall_without_tpi": 0.8841,
+      "recall_with_tpi": 0.8986,
+      "delta_recall": 0.0145,
+      "f1_without_tpi": 0.5115,
+      "f1_with_tpi": 0.4751,
+      "delta_f1": -0.0364,
+      "expected_loss_without_tpi": 377.0,
+      "expected_loss_with_tpi": 400.0,
+      "delta_expected_loss": 23.0
+    },
+    {
+      "model": "SVM (RBF)",
+      "recall_without_tpi": 0.913,
+      "recall_with_tpi": 0.9058,
+      "delta_recall": -0.0072,
+      "f1_without_tpi": 0.4221,
+      "f1_with_tpi": 0.4202,
+      "delta_f1": -0.0019,
+      "expected_loss_without_tpi": 453.0,
+      "expected_loss_with_tpi": 462.0,
+      "delta_expected_loss": 9.0
+    },
+    {
+      "model": "Logistic Regression",
+      "recall_without_tpi": 0.9058,
+      "recall_with_tpi": 0.9058,
+      "delta_recall": 0.0,
+      "f1_without_tpi": 0.4386,
+      "f1_with_tpi": 0.4394,
+      "delta_f1": 0.0008,
+      "expected_loss_without_tpi": 437.0,
+      "expected_loss_with_tpi": 436.0,
+      "delta_expected_loss": -1.0
+    }
+  ],
+  "ablation_a2_mech_weights": [
+    {
+      "scheme": "Differentiated (1.0 / 0.6 / 0.2 / 0.5)",
+      "accuracy": 0.7018,
+      "precision": 0.3229,
+      "recall": 0.8986,
+      "f1": 0.4751,
+      "roc_auc": 0.887,
+      "pr_auc": 0.5688,
+      "expected_loss": 400.0
+    },
+    {
+      "scheme": "Uniform Mechanism Weight (0.5)",
+      "accuracy": 0.6649,
+      "precision": 0.3014,
+      "recall": 0.9348,
+      "f1": 0.4558,
+      "roc_auc": 0.8853,
+      "pr_auc": 0.5762,
+      "expected_loss": 389.0
+    }
+  ],
+  "ablation_a3_depth_scale": [
+    {
+      "depth_scale_km": 50,
+      "recall": 0.8986,
+      "precision": 0.3503,
+      "f1": 0.5041,
+      "pr_auc": 0.5808,
+      "expected_loss": 370.0
+    },
+    {
+      "depth_scale_km": 70,
+      "recall": 0.8986,
+      "precision": 0.3229,
+      "f1": 0.4751,
+      "pr_auc": 0.5688,
+      "expected_loss": 400.0
+    },
+    {
+      "depth_scale_km": 90,
+      "recall": 0.9203,
+      "precision": 0.3325,
+      "f1": 0.4885,
+      "pr_auc": 0.5651,
+      "expected_loss": 365.0
+    }
+  ],
+  "ablation_a4_cost_ratio": [
+    {
+      "cost_ratio_label": "1:1",
+      "threshold": 0.635,
+      "recall": 0.3043,
+      "precision": 0.6885,
+      "f1": 0.4221,
+      "false_alarms_per_100": 2.07,
+      "expected_loss_at_10_to_1": 979.0
+    },
+    {
+      "cost_ratio_label": "5:1",
+      "threshold": 0.205,
+      "recall": 0.7319,
+      "precision": 0.4879,
+      "f1": 0.5855,
+      "false_alarms_per_100": 11.53,
+      "expected_loss_at_10_to_1": 476.0
+    },
+    {
+      "cost_ratio_label": "10:1",
+      "threshold": 0.1,
+      "recall": 0.8986,
+      "precision": 0.3229,
+      "f1": 0.4751,
+      "false_alarms_per_100": 28.29,
+      "expected_loss_at_10_to_1": 400.0
+    },
+    {
+      "cost_ratio_label": "20:1",
+      "threshold": 0.05,
+      "recall": 0.971,
+      "precision": 0.2454,
+      "f1": 0.3918,
+      "false_alarms_per_100": 44.83,
+      "expected_loss_at_10_to_1": 452.0
+    }
+  ],
+  "ablation_a5_calibration": [
+    {
+      "method": "Uncalibrated RF",
+      "val_logloss": 0.3697,
+      "test_logloss": 0.3666,
+      "recall": 0.913,
+      "precision": 0.3198,
+      "expected_loss": 388.0
+    },
+    {
+      "method": "Selected Calibrated (isotonic)",
+      "val_logloss": 0.2958,
+      "test_logloss": 0.2863,
+      "recall": 0.8986,
+      "precision": 0.3229,
+      "expected_loss": 400.0
+    },
+    {
+      "method": "Sigmoid (Platt) val_logloss",
+      "val_logloss": 0.303,
+      "test_logloss": null,
+      "recall": null,
+      "precision": null,
+      "expected_loss": null
+    },
+    {
+      "method": "Isotonic val_logloss",
+      "val_logloss": 0.2958,
+      "test_logloss": 0.2863,
+      "recall": 0.8986,
+      "precision": 0.3229,
+      "expected_loss": 400.0
+    }
+  ],
+  "ablation_a6_uncertainty_gate": [
+    {
+      "band": "Narrow [0.45, 0.55]",
+      "review_queue_pct": 2.18,
+      "automated_coverage_pct": 97.82,
+      "total_errors": 274,
+      "errors_absorbed_into_review": 9,
+      "error_absorption_pct": 3.28
+    },
+    {
+      "band": "Default [0.35, 0.65]",
+      "review_queue_pct": 8.71,
+      "automated_coverage_pct": 91.29,
+      "total_errors": 274,
+      "errors_absorbed_into_review": 37,
+      "error_absorption_pct": 13.5
+    },
+    {
+      "band": "Conservative [0.20, 0.75]",
+      "review_queue_pct": 20.24,
+      "automated_coverage_pct": 79.76,
+      "total_errors": 274,
+      "errors_absorbed_into_review": 103,
+      "error_absorption_pct": 37.59
+    }
+  ],
+  "statistical_tests": {
+    "mcnemar_proposed_vs_b1_raw": {
+      "n01_proposed_wins": 235,
+      "n10_baseline_wins": 58,
+      "statistic": 105.7201,
+      "p_value": 0.0,
+      "significant_005": true
+    },
+    "mcnemar_proposed_vs_b3_no_tpi": {
+      "n01_proposed_wins": 67,
+      "n10_baseline_wins": 26,
+      "statistic": 17.2043,
+      "p_value": 3.4e-05,
+      "significant_005": true
+    },
+    "mcnemar_proposed_vs_b4_threshold": {
+      "n01_proposed_wins": 142,
+      "n10_baseline_wins": 52,
+      "statistic": 40.8299,
+      "p_value": 0.0,
+      "significant_005": true
+    },
+    "repeated_5_splits": {
+      "b1_recall_mean_std": "0.4014 +/- 0.0319",
+      "proposed_recall_mean_std": "0.8841 +/- 0.0286",
+      "b1_loss_mean_std": "851.2 +/- 40.1",
+      "proposed_loss_mean_std": "430.8 +/- 31.8",
+      "wilcoxon_recall_p": 0.03125,
+      "wilcoxon_loss_p": 0.03125
+    }
+  },
+  "global_shap_importance": [
+    {
+      "feature": "tpi",
+      "mean_abs_shap": 0.14652
+    },
+    {
+      "feature": "magnitude",
+      "mean_abs_shap": 0.07208
+    },
+    {
+      "feature": "depth_km",
+      "mean_abs_shap": 0.06204
+    },
+    {
+      "feature": "latitude",
+      "mean_abs_shap": 0.05556
+    },
+    {
+      "feature": "dist_to_subduction_km",
+      "mean_abs_shap": 0.05123
+    },
+    {
+      "feature": "longitude",
+      "mean_abs_shap": 0.02581
+    },
+    {
+      "feature": "mech_unknown",
+      "mean_abs_shap": 0.01425
+    },
+    {
+      "feature": "mech_thrust",
+      "mean_abs_shap": 0.00597
+    },
+    {
+      "feature": "mech_strike_slip",
+      "mean_abs_shap": 0.00167
+    },
+    {
+      "feature": "mech_normal",
+      "mean_abs_shap": 0.00159
+    }
+  ]
+}

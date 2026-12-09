@@ -1,0 +1,335 @@
+[
+  {
+    "landmark_key": "1994_bolivia",
+    "landmark_name": "1994 Bolivia",
+    "magnitude": 8.2,
+    "depth_km": 631.3,
+    "mechanism": "thrust",
+    "tpi": 7.643,
+    "historical_tsunami": 0,
+    "calibrated_probability": 0.0913,
+    "cost_sensitive_label": "Non-Tsunamigenic",
+    "action_tier": "STAND_DOWN",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 7.643357865402259,
+        "shap_value": -0.18412,
+        "abs_shap": 0.18412,
+        "direction": "decreases_risk"
+      },
+      {
+        "feature": "magnitude",
+        "value": 8.2,
+        "shap_value": 0.17223,
+        "abs_shap": 0.17223,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "depth_km",
+        "value": 631.3,
+        "shap_value": -0.13365,
+        "abs_shap": 0.13365,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Deep-focus M8.2 event (631 km depth attenuation)",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2004_sumatra",
+    "landmark_name": "2004 Sumatra-Andaman",
+    "magnitude": 9.1,
+    "depth_km": 30.0,
+    "mechanism": "thrust",
+    "tpi": 920182.127,
+    "historical_tsunami": 1,
+    "calibrated_probability": 0.7084,
+    "cost_sensitive_label": "Tsunamigenic",
+    "action_tier": "HIGH_ALERT",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 920182.1267962774,
+        "shap_value": 0.23085,
+        "abs_shap": 0.23085,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "magnitude",
+        "value": 9.1,
+        "shap_value": 0.2107,
+        "abs_shap": 0.2107,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "mech_unknown",
+        "value": 0.0,
+        "shap_value": -0.0761,
+        "abs_shap": 0.0761,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Extreme-magnitude shallow thrust",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2010_haiti",
+    "landmark_name": "2010 Haiti",
+    "magnitude": 7.0,
+    "depth_km": 13.0,
+    "mechanism": "strike_slip",
+    "tpi": 166.102,
+    "historical_tsunami": 0,
+    "calibrated_probability": 0.0576,
+    "cost_sensitive_label": "Non-Tsunamigenic",
+    "action_tier": "STAND_DOWN",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 166.10216998020326,
+        "shap_value": -0.14906,
+        "abs_shap": 0.14906,
+        "direction": "decreases_risk"
+      },
+      {
+        "feature": "mech_unknown",
+        "value": 0.0,
+        "shap_value": -0.11518,
+        "abs_shap": 0.11518,
+        "direction": "decreases_risk"
+      },
+      {
+        "feature": "latitude",
+        "value": 18.443,
+        "shap_value": 0.05144,
+        "abs_shap": 0.05144,
+        "direction": "increases_risk"
+      }
+    ],
+    "tests_what": "Shallow strike-slip faulting mechanism weight",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2010_maule",
+    "landmark_name": "2010 Maule, Chile",
+    "magnitude": 8.8,
+    "depth_km": 22.9,
+    "mechanism": "thrust",
+    "tpi": 361346.342,
+    "historical_tsunami": 1,
+    "calibrated_probability": 0.5094,
+    "cost_sensitive_label": "Tsunamigenic",
+    "action_tier": "ESCALATE_REVIEW",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 361346.3417877522,
+        "shap_value": 0.21837,
+        "abs_shap": 0.21837,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "magnitude",
+        "value": 8.8,
+        "shap_value": 0.19748,
+        "abs_shap": 0.19748,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "mech_unknown",
+        "value": 0.0,
+        "shap_value": -0.09584,
+        "abs_shap": 0.09584,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Great subduction thrust rupture",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2011_tohoku",
+    "landmark_name": "2011 Tohoku, Japan",
+    "magnitude": 9.1,
+    "depth_km": 29.0,
+    "mechanism": "thrust",
+    "tpi": 933421.931,
+    "historical_tsunami": 1,
+    "calibrated_probability": 0.6264,
+    "cost_sensitive_label": "Tsunamigenic",
+    "action_tier": "ESCALATE_REVIEW",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 933421.9306117978,
+        "shap_value": 0.17453,
+        "abs_shap": 0.17453,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "magnitude",
+        "value": 9.1,
+        "shap_value": 0.14196,
+        "abs_shap": 0.14196,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "mech_unknown",
+        "value": 0.0,
+        "shap_value": -0.06821,
+        "abs_shap": 0.06821,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Extreme-magnitude shallow thrust",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2012_indian_ocean",
+    "landmark_name": "2012 Indian Ocean (Wharton Basin)",
+    "magnitude": 8.6,
+    "depth_km": 20.0,
+    "mechanism": "strike_slip",
+    "tpi": 37752.512,
+    "historical_tsunami": 0,
+    "calibrated_probability": 0.6987,
+    "cost_sensitive_label": "Tsunamigenic",
+    "action_tier": "HIGH_ALERT",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 37752.51232126714,
+        "shap_value": 0.24735,
+        "abs_shap": 0.24735,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "magnitude",
+        "value": 8.6,
+        "shap_value": 0.19712,
+        "abs_shap": 0.19712,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "mech_unknown",
+        "value": 0.0,
+        "shap_value": -0.08012,
+        "abs_shap": 0.08012,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Great M8.6 strike-slip non-catastrophic event (team case 6)",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2015_illapel",
+    "landmark_name": "2015 Illapel, Chile",
+    "magnitude": 8.3,
+    "depth_km": 22.44,
+    "mechanism": "thrust",
+    "tpi": 64681.13,
+    "historical_tsunami": 1,
+    "calibrated_probability": 0.5094,
+    "cost_sensitive_label": "Tsunamigenic",
+    "action_tier": "ESCALATE_REVIEW",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 64681.12984386318,
+        "shap_value": 0.20964,
+        "abs_shap": 0.20964,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "magnitude",
+        "value": 8.3,
+        "shap_value": 0.19121,
+        "abs_shap": 0.19121,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "mech_unknown",
+        "value": 0.0,
+        "shap_value": -0.10532,
+        "abs_shap": 0.10532,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Large coastal subduction thrust (team case 5)",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2015_hindu_kush",
+    "landmark_name": "2015 Hindu Kush",
+    "magnitude": 7.5,
+    "depth_km": 231.0,
+    "mechanism": "thrust",
+    "tpi": 207.409,
+    "historical_tsunami": 0,
+    "calibrated_probability": 0.0093,
+    "cost_sensitive_label": "Non-Tsunamigenic",
+    "action_tier": "STAND_DOWN",
+    "top_3_drivers": [
+      {
+        "feature": "dist_to_subduction_km",
+        "value": 3227.73022109845,
+        "shap_value": -0.20181,
+        "abs_shap": 0.20181,
+        "direction": "decreases_risk"
+      },
+      {
+        "feature": "depth_km",
+        "value": 231.0,
+        "shap_value": -0.13537,
+        "abs_shap": 0.13537,
+        "direction": "decreases_risk"
+      },
+      {
+        "feature": "tpi",
+        "value": 207.40929233630794,
+        "shap_value": -0.11395,
+        "abs_shap": 0.11395,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Intermediate-depth continental thrust (231 km)",
+    "source": "withheld_catalog_record"
+  },
+  {
+    "landmark_key": "2021_kermadec",
+    "landmark_name": "2021 Kermadec Islands",
+    "magnitude": 8.1,
+    "depth_km": 28.93,
+    "mechanism": "thrust",
+    "tpi": 29546.925,
+    "historical_tsunami": 1,
+    "calibrated_probability": 0.4397,
+    "cost_sensitive_label": "Tsunamigenic",
+    "action_tier": "ESCALATE_REVIEW",
+    "top_3_drivers": [
+      {
+        "feature": "tpi",
+        "value": 29546.925343653515,
+        "shap_value": 0.20583,
+        "abs_shap": 0.20583,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "magnitude",
+        "value": 8.1,
+        "shap_value": 0.19897,
+        "abs_shap": 0.19897,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "longitude",
+        "value": -177.2794,
+        "shap_value": -0.15872,
+        "abs_shap": 0.15872,
+        "direction": "decreases_risk"
+      }
+    ],
+    "tests_what": "Moderate-depth island-arc thrust",
+    "source": "withheld_catalog_record"
+  }
+]
