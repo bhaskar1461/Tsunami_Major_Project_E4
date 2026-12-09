@@ -391,3 +391,104 @@ def test_atomic_concurrent_review_queue_persistence(tmp_path):
     assert len(items) == 24
     assert {it["prediction_id"] for it in items} == {f"conc_{i:04d}" for i in range(24)}
     assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_vercel_deployment_files_and_pinned_requirements():
+    req_lines = [
+        ln.strip()
+        for ln in (PROJECT_ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    ]
+    req_map = {ln.split("==")[0].lower(): ln for ln in req_lines}
+    for required in ("fastapi", "pydantic", "joblib", "numpy", "scipy", "scikit-learn", "imbalanced-learn", "shap"):
+        assert required in req_map and "==" in req_map[required], f"Missing pinned runtime package: {required}"
+    assert "requests" in req_map or "httpx" in req_map
+    for excluded in ("matplotlib", "seaborn", "pytest", "python-docx", "python-pptx", "reportlab", "uvicorn"):
+        assert excluded not in req_map, f"Bloat package should be excluded from runtime requirements.txt: {excluded}"
+
+    vignore = (PROJECT_ROOT / ".vercelignore").read_text(encoding="utf-8")
+    for pattern in (
+        ".venv/",
+        "docs/",
+        "*.zip",
+        "*.pptx",
+        "*.pdf",
+        "*.docx",
+        "*.bat",
+        "data/raw/usgs_earthquakes_*",
+        "data/raw/noaa_tsunamis_*",
+        "data/raw/usgs_mechanisms_*",
+        "test_pipeline.py",
+    ):
+        assert pattern in vignore, f"Missing .vercelignore pattern: {pattern}"
+
+    vjson = json.loads((PROJECT_ROOT / "vercel.json").read_text(encoding="utf-8"))
+    fn_cfg = vjson["functions"]["app/server.py"]
+    assert fn_cfg["maxDuration"] == 60
+    assert "docs/**" in fn_cfg["excludeFiles"]
+    assert "tests/**" in fn_cfg["excludeFiles"]
+
+
+def test_vercel_readonly_queue_and_cwd_independent_paths(monkeypatch, tmp_path):
+    import importlib
+    import src.inference as inf_mod
+
+    vercel_q = inf_mod.VERCEL_REVIEW_QUEUE_PATH
+    had_existing = vercel_q.exists()
+    existing_bytes = vercel_q.read_bytes() if had_existing else None
+    if had_existing:
+        vercel_q.unlink()
+
+    bundled_q = inf_mod.BUNDLED_REVIEW_QUEUE_PATH
+    bundled_before = bundled_q.read_bytes() if bundled_q.exists() else None
+
+    try:
+        monkeypatch.setenv("VERCEL", "1")
+        monkeypatch.chdir(tmp_path)  # Simulate arbitrary Vercel function working directory
+        monkeypatch.setattr(inf_mod, "REVIEW_QUEUE_PATH", inf_mod.VERCEL_REVIEW_QUEUE_PATH)
+
+        importlib.invalidate_caches()
+        client = TestClient(app)
+
+        assert client.get("/").status_code == 200
+        assert client.get("/plots/fig_roc_pr_curves.png").status_code == 200
+        assert client.get("/api/system-status").json()["model_status"] == "ready"
+        assert client.get("/api/metrics").status_code == 200
+        assert client.get("/api/case-studies").status_code == 200
+
+        # Ensure queue seeds cleanly at /tmp/review_queue.json and writes/resolves there without altering repo artifact
+        r_list_0 = client.get("/api/review-queue")
+        assert r_list_0.status_code == 200
+        assert vercel_q.exists()
+
+        r_add = client.post(
+            "/api/review-queue/add",
+            json={
+                "event_name": "Vercel Simulation Quake",
+                "magnitude": 7.4,
+                "depth_km": 35.0,
+                "latitude": 14.0,
+                "longitude": 145.0,
+                "mechanism": "normal",
+                "enqueue_if_review": False,
+            },
+        )
+        assert r_add.status_code == 200
+        pid = r_add.json()["prediction_id"]
+
+        r_res = client.post(
+            f"/api/review-queue/{pid}/resolve",
+            json={"analyst_decision": "MARK_BENIGN", "analyst_notes": "Vercel /tmp write verified"},
+        )
+        assert r_res.status_code == 200
+        assert r_res.json()["status"] == "RESOLVED"
+
+        saved_items = json.loads(vercel_q.read_text(encoding="utf-8"))
+        assert any(it["prediction_id"] == pid and it["status"] == "RESOLVED" for it in saved_items)
+        if bundled_before is not None:
+            assert bundled_q.read_bytes() == bundled_before
+    finally:
+        if had_existing and existing_bytes is not None:
+            vercel_q.write_bytes(existing_bytes)
+        elif vercel_q.exists():
+            vercel_q.unlink()

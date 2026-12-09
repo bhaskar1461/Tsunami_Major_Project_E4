@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/raw/*.json
+!data/raw/PB2002_steps.json
 artifacts/review_queue.json
 temp_*
 ~$*

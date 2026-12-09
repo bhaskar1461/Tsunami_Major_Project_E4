@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 import threading
 from collections import deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import requests
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -26,7 +31,6 @@ from src.inference import (
     resolve_review_item,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 PLOTS_DIR = PROJECT_ROOT / "plots"
 DATASET_SUMMARY_PATH = PROJECT_ROOT / "data" / "processed" / "dataset_summary.json"

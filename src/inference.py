@@ -26,7 +26,9 @@ from src.tpi import (
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
-REVIEW_QUEUE_PATH = ARTIFACTS_DIR / "review_queue.json"
+BUNDLED_REVIEW_QUEUE_PATH = ARTIFACTS_DIR / "review_queue.json"
+VERCEL_REVIEW_QUEUE_PATH = Path("/tmp/review_queue.json")
+REVIEW_QUEUE_PATH = VERCEL_REVIEW_QUEUE_PATH if os.environ.get("VERCEL") else BUNDLED_REVIEW_QUEUE_PATH
 
 SENSITIVITY_DEPTHS_KM: tuple[float, ...] = (10.0, 25.0, 50.0, 75.0, 100.0, 150.0, 200.0, 300.0)
 
@@ -375,17 +377,46 @@ def _atomic_write_json(path: Path, data: Any) -> None:
                 pass
 
 
-def load_review_queue(path: Path = REVIEW_QUEUE_PATH) -> list[dict[str, Any]]:
+def _active_queue_path(path: Path | None = None) -> Path:
+    """Resolve review queue path: /tmp on Vercel (read-only deployment FS), project artifacts locally."""
+    if path is not None:
+        return Path(path)
+    if REVIEW_QUEUE_PATH != BUNDLED_REVIEW_QUEUE_PATH and REVIEW_QUEUE_PATH != VERCEL_REVIEW_QUEUE_PATH:
+        return REVIEW_QUEUE_PATH
+    if os.environ.get("VERCEL"):
+        return VERCEL_REVIEW_QUEUE_PATH
+    return REVIEW_QUEUE_PATH
+
+
+def _ensure_vercel_queue_initialized(target: Path) -> None:
+    """Seed writable /tmp/review_queue.json from bundled seed if present, else []."""
+    if target.exists():
+        return
+    if os.environ.get("VERCEL") and target == VERCEL_REVIEW_QUEUE_PATH:
+        seed_data: list[dict[str, Any]] = []
+        if BUNDLED_REVIEW_QUEUE_PATH.exists():
+            try:
+                loaded = json.loads(BUNDLED_REVIEW_QUEUE_PATH.read_text(encoding="utf-8"))
+                if isinstance(loaded, list):
+                    seed_data = loaded
+            except Exception:
+                seed_data = []
+        _atomic_write_json(target, seed_data)
+
+
+def load_review_queue(path: Path | None = None) -> list[dict[str, Any]]:
     with _QUEUE_LOCK:
-        if not path.exists():
+        target = _active_queue_path(path)
+        _ensure_vercel_queue_initialized(target)
+        if not target.exists():
             return []
         try:
-            return json.loads(path.read_text(encoding="utf-8"))
+            return json.loads(target.read_text(encoding="utf-8"))
         except Exception:
             return []
 
 
-def append_review_queue(item: dict[str, Any], path: Path = REVIEW_QUEUE_PATH) -> dict[str, Any]:
+def append_review_queue(item: dict[str, Any], path: Path | None = None) -> dict[str, Any]:
     record = {
         **item,
         "status": "PENDING",
@@ -394,10 +425,11 @@ def append_review_queue(item: dict[str, Any], path: Path = REVIEW_QUEUE_PATH) ->
         "reviewed_at_utc": None,
     }
     with _QUEUE_LOCK:
-        items = load_review_queue(path)
+        target = _active_queue_path(path)
+        items = load_review_queue(target)
         items.insert(0, record)
         items = items[:100]
-        _atomic_write_json(path, items)
+        _atomic_write_json(target, items)
     return record
 
 
@@ -405,10 +437,11 @@ def resolve_review_item(
     prediction_id: str,
     analyst_decision: str,
     analyst_notes: str = "",
-    path: Path = REVIEW_QUEUE_PATH,
+    path: Path | None = None,
 ) -> dict[str, Any] | None:
     with _QUEUE_LOCK:
-        items = load_review_queue(path)
+        target = _active_queue_path(path)
+        items = load_review_queue(target)
         updated = None
         for item in items:
             if item.get("prediction_id") == prediction_id:
@@ -419,5 +452,5 @@ def resolve_review_item(
                 updated = item
                 break
         if updated is not None:
-            _atomic_write_json(path, items)
+            _atomic_write_json(target, items)
         return updated
