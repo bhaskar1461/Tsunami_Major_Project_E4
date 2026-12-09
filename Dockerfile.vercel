@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    VERCEL=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt uvicorn==0.54.0
+
+COPY app/ ./app/
+COPY src/ ./src/
+COPY artifacts/production_bundle.joblib ./artifacts/production_bundle.joblib
+COPY artifacts/metrics_summary.json ./artifacts/metrics_summary.json
+COPY artifacts/case_studies.json ./artifacts/case_studies.json
+COPY artifacts/plot_arrays.npz ./artifacts/plot_arrays.npz
+COPY plots/ ./plots/
+COPY data/raw/PB2002_steps.json ./data/raw/PB2002_steps.json
+COPY data/processed/dataset_summary.json ./data/processed/dataset_summary.json
+
+EXPOSE 80
+
+CMD ["sh", "-c", "uvicorn app.server:app --host 0.0.0.0 --port ${PORT:-80}"]
