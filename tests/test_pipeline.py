@@ -142,44 +142,63 @@ def test_review_queue_lifecycle(tmp_path, monkeypatch):
 
 
 def test_internal_guide_full_name_unbroken_rule():
-    """Unbroken rule: Internal Guide MUST ALWAYS appear as 'Dr. Devavarapu Sreenivasa Rao'."""
+    """Unbroken rule: Internal Guide MUST ALWAYS appear as 'Dr. Devarapu Sreenivasrao'."""
     import re
-    import fitz
+    import pymupdf
     import pptx
     from docx import Document
     from docs.generators.snist_common import DOCS_DIR, META
 
-    expected = "Dr. Devavarapu Sreenivasa Rao"
-    stale_pattern = re.compile(r"\bSreenivas\b(?!a\s+Rao)", re.IGNORECASE)
+    expected = "Dr. Devarapu Sreenivasrao"
+    stale_pattern = re.compile(r"Devavarapu|Sreenivasa|\bSreenivas\b", re.IGNORECASE)
+    stale_roll = re.compile(r"23311A05Y5", re.IGNORECASE)
 
     assert META["guide"]["name"] == expected
+    assert META["students"][0]["roll"] == "23311A05X5"
+    assert META["students"][1]["roll"] == "23311A05Y6"
 
-    readme_txt = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
-    assert expected in readme_txt
-    assert not stale_pattern.search(readme_txt)
+    for text_path in (PROJECT_ROOT / "README.md", PROJECT_ROOT / "app" / "static" / "index.html", PROJECT_ROOT / "docs" / "CODE_WALKTHROUGH_GIST.md"):
+        content = text_path.read_text(encoding="utf-8")
+        assert expected.lower() in content.lower(), f"Missing exact guide name in {text_path.name}"
+        assert not stale_pattern.search(content), f"Stale guide spelling in {text_path.name}"
+        assert not stale_roll.search(content), f"Wrong roll number 23311A05Y5 in {text_path.name}"
 
-    # Check Final Report PDF & DOCX
-    for pdf_name in ("E4_Major_Project_Final_Report.pdf", "E4_IEEE_Research_Paper_Complete.pdf"):
-        doc = fitz.open(str(DOCS_DIR / pdf_name))
+    for pdf_name in (
+        "E4_Major_Project_Final_Report.pdf",
+        "E4_IEEE_Research_Paper_Complete.pdf",
+        "E4_Design_Presentation.pdf",
+        "E4_Implementation_Presentation.pdf",
+    ):
+        pdf_path = DOCS_DIR / pdf_name
+        assert pdf_path.exists(), f"Missing generated PDF: {pdf_name}"
+        doc = pymupdf.open(str(pdf_path))
         full = "\n".join(pg.get_text() for pg in doc)
         assert expected in full, f"Missing exact guide name in {pdf_name}"
-        assert not stale_pattern.search(full), f"Truncated guide name found in {pdf_name}"
+        assert not stale_pattern.search(full), f"Stale guide spelling found in {pdf_name}"
+        assert not stale_roll.search(full), f"Wrong roll number 23311A05Y5 in {pdf_name}"
 
     for docx_name in ("E4_Major_Project_Final_Report.docx", "E4_IEEE_Research_Paper_Complete.docx"):
         d = Document(str(DOCS_DIR / docx_name))
         full = "\n".join([p.text for p in d.paragraphs] + [c.text for t in d.tables for r in t.rows for c in r.cells])
         assert expected in full, f"Missing exact guide name in {docx_name}"
-        assert not stale_pattern.search(full), f"Truncated guide name found in {docx_name}"
+        assert not stale_pattern.search(full), f"Stale guide spelling found in {docx_name}"
+        assert not stale_roll.search(full), f"Wrong roll number 23311A05Y5 in {docx_name}"
 
-    prs = pptx.Presentation(str(DOCS_DIR / "E4_Final_Defense_Presentation.pptx"))
-    ppt_txt = "\n".join(
-        sh.text_frame.text
-        for sl in prs.slides
-        for sh in sl.shapes
-        if sh.has_text_frame
-    )
-    assert expected in ppt_txt
-    assert not stale_pattern.search(ppt_txt)
+    for pptx_name in (
+        "E4_Final_Defense_Presentation.pptx",
+        "E4_Design_Presentation.pptx",
+        "E4_Implementation_Presentation.pptx",
+    ):
+        prs = pptx.Presentation(str(DOCS_DIR / pptx_name))
+        ppt_txt = "\n".join(
+            sh.text_frame.text
+            for sl in prs.slides
+            for sh in sl.shapes
+            if sh.has_text_frame
+        )
+        assert expected in ppt_txt, f"Missing exact guide name in {pptx_name}"
+        assert not stale_pattern.search(ppt_txt), f"Stale guide spelling found in {pptx_name}"
+        assert not stale_roll.search(ppt_txt), f"Wrong roll number 23311A05Y5 in {pptx_name}"
 
 
 def test_hindu_kush_depth_typo_fixed():

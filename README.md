@@ -3,7 +3,7 @@
 **SNIST Department of Computer Science and Engineering — Major Project (`9E888`) • Batch E4**
 
 - **Students:** Sripad Kulkarni (`23311A05X5`), Bhaskar Sharma (`23311A05Y6`)
-- **Internal Guide:** Dr. Devavarapu Sreenivasa Rao, Assoc. Professor, CSE
+- **Internal Guide:** Dr. Devarapu Sreenivasrao, Assoc. Professor, CSE
 - **Project Coordinator:** Mrs. B. Vasundhara Devi, Asst. Professor, CSE
 - **HOD, CSE:** Dr. K. Shirisha
 

@@ -29,9 +29,9 @@ META = {
         {"roll": "23311A05X5", "name": "Sripad Kulkarni"},
         {"roll": "23311A05Y6", "name": "Bhaskar Sharma"},
     ],
-    "guide": {"name": "Dr. Devavarapu Sreenivasa Rao", "title": "Associate Professor, CSE"},
-    "coordinator": {"name": "Mrs. B. Vasundhara Devi", "title": "Assistant Professor, CSE"},
-    "hod": {"name": "Dr. K. Shirisha", "title": "Professor & HOD, CSE"},
+    "guide": {"name": "Dr. Devarapu Sreenivasrao", "title": "Associate Professor, Department of CSE"},
+    "coordinator": {"name": "Mrs. B. Vasundhara Devi", "title": "Assistant Professor, Department of CSE"},
+    "hod": {"name": "Dr. K. Shirisha", "title": "Professor & HOD, Department of CSE"},
 }
 
 

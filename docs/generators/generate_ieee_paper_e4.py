@@ -717,7 +717,7 @@ def build_ieee_paper_pdf(out_path: Path) -> Path:
             "All seismic and tsunami catalog inputs originate from public NOAA/NCEI [10], USGS ANSS ComCat [11], UTIG PB2002 [15], and Natural Earth [16] archives. "
             "The frozen inference bundle, training/ablation scripts, container specification, and 25-case automated verification suite are publicly maintained at "
             "<i>https://github.com/bhaskar1461/Tsunami_Major_Project_E4</i>. The authors thank the Department of Computer Science and Engineering, Sreenidhi Institute "
-            "of Science and Technology (Autonomous), Hyderabad, and project supervisor Dr. Devavarapu Sreenivasa Rao for academic supervision and evaluation.",
+            "of Science and Technology (Autonomous), Hyderabad, and project supervisor Dr. Devarapu Sreenivasrao for academic supervision and evaluation.",
             body_s,
         )
     )
@@ -908,7 +908,7 @@ def build_ieee_paper_docx(out_path: Path) -> Path:
     add_p(
         "Future extensions address 13.9% historical focal-mechanism coverage via live W-phase GCMT ingestion and nearshore bathymetric run-up coupling. "
         "Overall, TPI physics, 10:1 cost calibration, TreeSHAP interpretability, and containerized deployment deliver an auditable operational early warning console. "
-        "All code, frozen model artifacts, and the 25-test suite are maintained at https://github.com/bhaskar1461/Tsunami_Major_Project_E4 under supervision of Dr. Devavarapu Sreenivasa Rao, SNIST CSE."
+        "All code, frozen model artifacts, and the 25-test suite are maintained at https://github.com/bhaskar1461/Tsunami_Major_Project_E4 under supervision of Dr. Devarapu Sreenivasrao, SNIST CSE."
     )
     add_p(
         "Key References: [1] Ziadi et al., IEEE JSTARS 2026; [4] Lundberg & Lee, NeurIPS 2017; [5] Okal, Pure Appl. Geophys. 1988; "

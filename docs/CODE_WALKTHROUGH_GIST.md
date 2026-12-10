@@ -1,7 +1,7 @@
 # PTWC-ML // Code Walkthrough & Mentor Evaluation Gist
 
 **Project:** Tsunami Early Classification Analyst Console (SNIST CSE Major Project, Batch E4)  
-**Team:** Bhaskar Sharma & Sripad Kulkarni · **Internal Guide:** Dr. Devavarapu Sreenivasa Rao
+**Team:** Bhaskar Sharma (23311A05Y6) & Sripad Kulkarni (23311A05X5) · **Internal Guide:** Dr. Devarapu Sreenivasrao
 
 ---
 
